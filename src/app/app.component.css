@@ -1,0 +1,141 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+  background: linear-gradient(160deg, #1e3c72 0%, #2a5298 55%, #6dd5ed 100%);
+  color: #fff;
+  padding: 2rem 1rem 3rem;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+.subtitle {
+  margin: 0.35rem 0 0;
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 460px;
+  margin: 0 auto 1.5rem;
+}
+.search input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+}
+.search button {
+  padding: 0.7rem 1.3rem;
+  border: none;
+  border-radius: 10px;
+  background: #ffcc33;
+  color: #1e3c72;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+.search button:hover:not(:disabled) { transform: translateY(-1px); }
+.search button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.status {
+  text-align: center;
+  opacity: 0.9;
+}
+.status.error {
+  background: rgba(255, 80, 80, 0.25);
+  padding: 0.6rem;
+  border-radius: 8px;
+  max-width: 460px;
+  margin: 0 auto 1rem;
+}
+
+.current-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.place h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+.place h2 span {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-left: 0.5rem;
+  font-weight: 400;
+}
+.current-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.current-main .icon { font-size: 3.5rem; }
+.current-main .temp { font-size: 3rem; font-weight: 700; }
+.desc {
+  margin: 0 0 1rem;
+  opacity: 0.9;
+}
+.metrics {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+}
+.metrics div {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+.metric-label {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  font-weight: 400;
+  margin-bottom: 0.15rem;
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 0.6rem;
+}
+.day-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 0.8rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.day-name { font-size: 0.8rem; opacity: 0.85; }
+.day-icon { font-size: 1.6rem; }
+.day-temp { font-size: 0.85rem; }
+
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}

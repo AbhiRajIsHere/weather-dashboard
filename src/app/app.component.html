@@ -1,0 +1,62 @@
+<main class="app">
+  <header class="header">
+    <h1>🌦️ Weather Dashboard</h1>
+    <p class="subtitle">Live weather &amp; 7-day forecast — powered by Open-Meteo</p>
+  </header>
+
+  <form class="search" (ngSubmit)="search()">
+    <input
+      type="text"
+      [(ngModel)]="cityInput"
+      name="city"
+      placeholder="Search a city (e.g. Mumbai)"
+      aria-label="City name"
+    />
+    <button type="submit" [disabled]="loading()">Search</button>
+  </form>
+
+  @if (loading()) {
+    <p class="status">Loading…</p>
+  }
+
+  @if (error()) {
+    <p class="status error">{{ error() }}</p>
+  }
+
+  @if (location(); as loc) {
+    @if (current(); as cur) {
+      <section class="current-card">
+        <div class="place">
+          <h2>{{ loc.name }}<span>{{ loc.country }}</span></h2>
+        </div>
+        <div class="current-main">
+          <span class="icon">{{ describe(cur.weatherCode).icon }}</span>
+          <span class="temp">{{ cur.temperature }}°C</span>
+        </div>
+        <p class="desc">{{ describe(cur.weatherCode).label }}</p>
+        <div class="metrics">
+          <div><span class="metric-label">Humidity</span>{{ cur.humidity }}%</div>
+          <div><span class="metric-label">Wind</span>{{ cur.windSpeed }} km/h</div>
+        </div>
+      </section>
+    }
+
+    @if (daily().length) {
+      <section class="forecast">
+        @for (day of daily(); track day.date) {
+          <div class="day-card">
+            <span class="day-name">{{ weekday(day.date) }}</span>
+            <span class="day-icon">{{ describe(day.code).icon }}</span>
+            <span class="day-temp">
+              <strong>{{ day.max }}°</strong> / {{ day.min }}°
+            </span>
+          </div>
+        }
+      </section>
+    }
+  }
+
+  <footer class="footer">
+    Built with Angular {{ angularVersion }} · Standalone components + Signals
+  </footer>
+</main>
